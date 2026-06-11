@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lineage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Lineage</h1>
+      <p class="tagline">A Progress Knight-inspired evolutionary idle game.</p>
+    </div>
+    <div class="top-actions">
+      <button id="saveBtn">Save</button>
+      <button id="exportBtn">Export</button>
+      <button id="importBtn">Import</button>
+      <button id="resetBtn" class="danger">Hard Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel organism-panel">
+      <h2>Organism</h2>
+      <div id="organismStats" class="stats-grid"></div>
+      <div class="life-bar-wrap">
+        <div class="life-bar-label"><span>Life</span><span id="lifeText"></span></div>
+        <div class="bar"><div id="lifeBar" class="bar-fill"></div></div>
+      </div>
+      <div class="energy-bar-wrap">
+        <div class="life-bar-label"><span>Energy Reserve</span><span id="energyText"></span></div>
+        <div class="bar"><div id="energyBar" class="bar-fill energy"></div></div>
+      </div>
+      <button id="extinctBtn" class="prestige">Force Extinction / Prestige</button>
+      <p class="hint">Extinction resets current levels/XP but preserves each niche/adaptation's max level. That max level becomes a Progress Knight-style XP multiplier on future lineages.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Niches</h2>
+        <span class="small">Current: <strong id="currentNicheName"></strong></span>
+      </div>
+      <div id="nicheList" class="card-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Adaptations</h2>
+        <span class="small">Focus: <strong id="currentSkillName"></strong></span>
+      </div>
+      <div id="skillList" class="card-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Habitats</h2>
+      <p class="hint">Habitats mirror Progress Knight properties: higher ongoing daily expense, much higher XP multiplier.</p>
+      <div id="habitatList" class="card-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Structures</h2>
+      <p class="hint">Structures mirror Progress Knight misc items: no upfront purchase, but active structures add ongoing daily metabolic expense.</p>
+      <div id="structureList" class="card-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Genetic Memory</h2>
+      <p class="hint">Normal extinction already preserves per-task max-level memory. These are extra permanent upgrades layered on top.</p>
+      <div id="memoryList" class="card-list"></div>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>Evolution Log</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <dialog id="importDialog">
+    <h2>Import Save</h2>
+    <textarea id="importText" placeholder="Paste exported save here..."></textarea>
+    <div class="dialog-actions">
+      <button id="cancelImport">Cancel</button>
+      <button id="confirmImport">Import</button>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
